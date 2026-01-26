@@ -31,9 +31,9 @@ RUN mkdir -p /app/generated_files
 # Expose port (Coolify will auto-detect this)
 EXPOSE 8000
 
-# Health check using wget (already available in slim image)
+# Health check using wget with GET method
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1
+    CMD wget --no-verbose --tries=1 -O /dev/null http://localhost:8000/docs || exit 1
 
 # Run the application with uvicorn
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
