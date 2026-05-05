@@ -207,7 +207,7 @@ When user requests spreadsheets, documents, or files:
         complete_system_prompt = f"{system_prompt}\n\n{full_context}"
         
         print(f"📝 Context: {len(full_context)} chars | Search: {len(search_results) if search_results else 0}")
-        print(f"🧠 Sending to GPT-5.2...")
+        print(f"🧠 Sending to GPT-5.5...")
         
         # Get greeting
         greeting = self.formatter.get_greeting()
@@ -224,7 +224,7 @@ When user requests spreadsheets, documents, or files:
         
         try:
             response = client.chat.completions.create(
-                model="gpt-5.2",
+                model="gpt-5.5",
                 messages=messages,
                 temperature=0.7,
                 max_completion_tokens=2500
