@@ -17,7 +17,7 @@ class LLMClient:
             raise ValueError("OPENAI_API_KEY not set")
         
         self.client = ChatOpenAI(
-            model="gpt-5.2",  # Using latest efficient model
+            model="gpt-5.5",  # Using latest efficient model
             api_key=api_key,
             temperature=0.7,
             max_completion_tokens=2500,
